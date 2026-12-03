@@ -2,7 +2,21 @@
 
 Script para instalar ou atualizar o [Genie Ontology Readiness](https://github.com/databricks-solutions/genie-ontology-readiness) a partir do Windows PowerShell 5.1, que não aceita `&&`.
 
-## Pré-requisitos
+## Instalar pelo workspace (sem CLI)
+
+Notebook `install_genie_ontology_readiness.ipynb`: cria o app, faz o deploy from Git e aplica os grants. Sem Lakebase.
+
+1. No workspace, clique em **Workspace** → ⋮ → **Import** → **URL** e cole:
+   `https://raw.githubusercontent.com/rsanastacio/genie-ontology-readiness-windows-installer/main/install_genie_ontology_readiness.ipynb`
+2. Conecte a serverless ou a um cluster.
+3. Preencha os widgets (`warehouse_id`, `catalogs`, `apply_grants`) e rode célula a célula.
+4. Confira na célula 4 `app_status: RUNNING` e a URL.
+
+Grants em `system.access` e `system.query` exigem account admin. Sem isso, use `apply_grants = false` e passe o SQL impresso a quem tem.
+
+## Instalar pelo PowerShell (com CLI)
+
+### Pré-requisitos
 
 | Item | Modo `Git` | Modo `Local` |
 |---|---|---|
@@ -12,7 +26,7 @@ Script para instalar ou atualizar o [Genie Ontology Readiness](https://github.co
 | Node.js LTS + acesso ao registry do npm | Não | Sim |
 | Python 3.9+ (`python` ou `py`) | Não | Sim |
 
-## Instalar
+### Instalar
 
 1. Clone o repo e entre na pasta:
    ```powershell
